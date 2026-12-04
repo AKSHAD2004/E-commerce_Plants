@@ -83,8 +83,11 @@ export default function Product() {
         </section>
       )}
       <div className="pdp-mobile-bar" aria-label="Quick purchase actions">
-        <button className="btn btn-ghost" onClick={() => add(p, qty)}>Add to cart</button>
-        <button className="btn" onClick={buyNow}>Buy Now · {money(p.price * qty)}</button>
+        <button className="pdp-mob-cart" onClick={() => add(p, qty)}>Add to cart</button>
+        <button className="pdp-mob-buy" onClick={buyNow}>
+          <span>Buy now</span>
+          <small>at {money(p.price * qty)}</small>
+        </button>
       </div>
     </div>
   )

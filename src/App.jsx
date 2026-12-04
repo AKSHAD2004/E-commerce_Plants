@@ -32,6 +32,11 @@ function AppShell() {
   const isAdmin = pathname.startsWith('/admin')
   const isHome = pathname === '/'
 
+  useEffect(() => {
+    document.body.classList.toggle('is-home', isHome)
+    return () => document.body.classList.remove('is-home')
+  }, [isHome])
+
   return (
     <>
       <ScrollTop />

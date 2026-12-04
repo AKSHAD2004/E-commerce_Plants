@@ -19,18 +19,20 @@ body {
   font-family: 'DM Sans', system-ui, sans-serif;
   color: var(--ink);
   background-color: #EFF5EE;
+  background-image: linear-gradient(180deg, #EFF5EE 0%, #F7FAF5 100%);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
 /* =========================================================
-   SITE-WIDE RESPONSIVE BACKGROUND (LIGHT THEME)
-   - Desktop (>= 769px): fixed background on body
+   HOME PAGE RESPONSIVE BACKGROUND (LIGHT THEME)
+   - First page (body.is-home) only; other pages stay soft #EFF5EE
+   - Desktop (>= 769px): fixed background on body.is-home
    - Mobile  (<= 768px): fixed pseudo-element for iOS/mobile
    ========================================================= */
 @media (min-width: 769px) {
-  body {
+  body.is-home {
     background-image: url('/images/bg-light-desktop.webp');
     background-size: cover;
     background-position: center;
@@ -40,10 +42,10 @@ body {
 }
 
 @media (max-width: 768px) {
-  body {
+  body.is-home {
     background-image: none;
   }
-  body::before {
+  body.is-home::before {
     content: '';
     position: fixed;
     inset: 0;
@@ -420,7 +422,8 @@ img, svg { display: block; max-width: 100%; }
 .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
 .facts li { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; display: grid; }
 .facts span { font-size: .78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
-.buy-row { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+.buy-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+.buy-row .btn { white-space: nowrap; }
 .pin { display: flex; gap: 10px; }
 .pin input { flex: 1; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 11px 18px; outline: 0; min-width: 0; }
 .pin .btn { padding: 10px 22px; }
@@ -534,32 +537,63 @@ img, svg { display: block; max-width: 100%; }
   .impact.wide { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 24px; }
   .facts { grid-template-columns: 1fr; }
+  .buy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .buy-row .qty.lg { grid-row: 1; grid-column: 1; justify-self: start; }
+  .buy-row .btn.sq { grid-row: 1; grid-column: 2; justify-self: end; }
+  .buy-row .btn.grow { width: 100%; padding: 12px 14px; font-size: 0.94rem; }
   .two { grid-template-columns: 1fr; }
   .section { padding: 36px 0; }
-  .pdp { padding-bottom: 84px; }
+}
+.pdp-mobile-bar { display: none; }
+
+@media (max-width: 768px) {
+  .pdp { padding-bottom: 88px; }
   .pdp-mobile-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 45;
-    display: flex;
+    z-index: 55;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 10px;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-    background: rgba(250, 247, 240, 0.96);
+    background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--line);
-    box-shadow: 0 -8px 24px rgba(29, 58, 36, 0.1);
+    box-shadow: 0 -8px 24px rgba(29, 58, 36, 0.12);
   }
-  .pdp-mobile-bar .btn {
-    flex: 1;
-    padding: 12px 10px;
-    font-size: 0.92rem;
-    white-space: nowrap;
+  .pdp-mob-cart,
+  .pdp-mob-buy {
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    line-height: 1.15;
+    transition: transform 0.12s ease;
   }
+  .pdp-mob-cart:active,
+  .pdp-mob-buy:active {
+    transform: scale(0.97);
+  }
+  .pdp-mob-cart {
+    background: #fff;
+    color: var(--green-900);
+    border: 1.5px solid var(--line);
+    font-size: 0.94rem;
+  }
+  .pdp-mob-buy {
+    background: linear-gradient(135deg, var(--green-700), var(--green-800));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(47, 107, 58, 0.25);
+  }
+  .pdp-mob-buy span { font-size: 0.94rem; }
+  .pdp-mob-buy small { font-size: 0.76rem; font-weight: 600; opacity: 0.92; }
 }
-.pdp-mobile-bar { display: none; }
 @keyframes navDrop {
   from { opacity: 0; transform: translateY(-10px); }
   to { opacity: 1; transform: translateY(0); }
