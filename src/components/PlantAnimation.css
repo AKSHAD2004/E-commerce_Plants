@@ -326,25 +326,10 @@
 }
 
 /* Mobile responsiveness */
-@media (max-width: 560px) {
+@media (max-width: 700px) {
   .pa-wrap {
-    max-width: 360px;
+    max-width: 280px;
   }
-  .pa-glass-card {
-    padding: 6px 9px;
-    border-radius: 11px;
-    gap: 6px;
-  }
-  .pa-glass-card .pa-card-ico {
-    width: 22px;
-    height: 22px;
-    font-size: 0.8rem;
-  }
-  .pa-glass-card b { font-size: 0.68rem; }
-  .pa-glass-card small { font-size: 0.6rem; }
-  .pa-card-1 { left: 0; top: 10%; }
-  .pa-card-2 { right: 0; top: 34%; }
-  .pa-card-3 { left: 0; bottom: 14%; }
 }
 
 /* Keyframes */

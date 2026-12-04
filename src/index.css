@@ -431,7 +431,8 @@ img, svg { display: block; max-width: 100%; }
   .grid, .shop .grid { grid-template-columns: repeat(2, 1fr); }
   .cat-grid { grid-template-columns: repeat(3, 1fr); }
   .hero { min-height: auto; }
-  .hero-grid, .mission-grid, .pdp-grid, .co-grid, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero-grid, .mission-grid, .pdp-grid, .co-grid, .about-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero-grid > .pa-wrap { order: -1; }
   .hero-real-art { height: 360px; max-width: 440px; margin-inline: auto; width: 100%; }
   .hero-main-card { width: 300px; height: 330px; }
   .perks-row { grid-template-columns: 1fr 1fr; }
@@ -444,11 +445,17 @@ img, svg { display: block; max-width: 100%; }
 }
 @media (max-width: 700px) {
   .container { width: calc(100% - 28px); }
-  .menu-btn { display: grid; }
-  .header-row { gap: 8px; flex-wrap: wrap; }
+  .menu-btn { display: grid; width: 34px; height: 34px; font-size: 1.15rem; flex-shrink: 0; }
+  .header-row { gap: 6px; flex-wrap: wrap; padding: 8px 0; }
+  .logo { gap: 8px; min-width: 0; flex: 1; }
+  .header-logo-img { width: 34px; height: 34px; flex-shrink: 0; }
+  .logo-text { font-size: 0.96rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logo-text small { font-size: 0.52rem; letter-spacing: 0.12em; }
+  .header-actions { gap: 4px; margin-left: auto; flex-shrink: 0; }
+  .header-actions .icon-btn { width: 34px; height: 34px; font-size: 1.15rem; }
+  .admin-pill-btn { padding: 5px 9px; font-size: 0.72rem; }
   .search { order: 5; flex-basis: 100%; max-width: none; }
-  .logo-text { font-size: 1.08rem; }
-  .admin-pill-btn { padding: 6px 10px; font-size: 0.76rem; }
+  .search input { padding: 8px 14px; font-size: 0.9rem; }
   .nav { display: none; }
   .nav.open { display: block; animation: navDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
   .nav-row { flex-direction: column; gap: 4px; align-items: flex-start; }
@@ -462,8 +469,10 @@ img, svg { display: block; max-width: 100%; }
   .hero-particle.p3 { left: 62%; }
   .hero-particle.p4 { left: 88%; }
   .hero-particle.p5 { left: 52%; }
-  .hero-grid { padding: 20px 0 32px; gap: 22px; }
-  .hero-stats { gap: 18px; }
+  .hero-grid { padding: 14px 0 28px; gap: 14px; }
+  .hero-copy { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .hero-cta { justify-content: center; }
+  .hero-stats { gap: 18px; justify-content: center; }
   .hero-real-art { height: 290px; max-width: 340px; margin-inline: auto; width: 100%; }
   .hero-main-card { width: min(245px, 72vw); height: 265px; border-width: 5px; border-radius: 22px; }
   .hero-thumb {
