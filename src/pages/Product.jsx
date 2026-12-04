@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import PlantArt from '../components/PlantArt'
 import ProductCard, { Stars } from '../components/ProductCard'
 import { useStore } from '../context/CartContext'
@@ -8,6 +8,7 @@ import { discount, money } from '../data/products'
 
 export default function Product() {
   const { id } = useParams()
+  const nav = useNavigate()
   const { getProduct, categories, products } = useSiteData()
   const p = getProduct(id)
   const { add, wishlist, toggleWish } = useStore()
@@ -19,6 +20,11 @@ export default function Product() {
   if (!p) return <div className="container section"><p>Product not found. <Link to="/shop">Back to shop</Link></p></div>
   const cat = categories.find((c) => c.slug === p.category) || categories[0]
   const related = products.filter((x) => x.active !== false && x.category === p.category && x.id !== p.id).slice(0, 4)
+
+  const buyNow = () => {
+    add(p, qty, false)
+    nav('/checkout')
+  }
 
   return (
     <div className="container pdp">
@@ -52,7 +58,8 @@ export default function Product() {
             <div className="qty lg">
               <button onClick={() => setQty(Math.max(1, qty - 1))}>−</button><b>{qty}</b><button onClick={() => setQty(qty + 1)}>+</button>
             </div>
-            <button className="btn grow" onClick={() => add(p, qty)}>Add to cart</button>
+            <button className="btn btn-ghost grow" onClick={() => add(p, qty)}>Add to cart</button>
+            <button className="btn grow" onClick={buyNow}>Buy Now</button>
             <button className={'btn btn-ghost sq' + (wishlist.includes(p.id) ? ' on' : '')} onClick={() => toggleWish(p.id)} aria-label="Wishlist">{wishlist.includes(p.id) ? '♥' : '♡'}</button>
           </div>
           <form
@@ -75,6 +82,10 @@ export default function Product() {
           <div className="grid">{related.map((r) => <ProductCard key={r.id} p={r} />)}</div>
         </section>
       )}
+      <div className="pdp-mobile-bar" aria-label="Quick purchase actions">
+        <button className="btn btn-ghost" onClick={() => add(p, qty)}>Add to cart</button>
+        <button className="btn" onClick={buyNow}>Buy Now · {money(p.price * qty)}</button>
+      </div>
     </div>
   )
 }
