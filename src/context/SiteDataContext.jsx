@@ -14,11 +14,11 @@ const SiteDataCtx = createContext(null)
 export const useSiteData = () => useContext(SiteDataCtx)
 
 export const defaultSiteConfig = {
-  brandName: 'Sahara',
-  brandTagline: 'Social Foundation · Plants',
-  fullName: 'Sahara Social Foundation',
+  brandName: 'Green Heaven Botanicals',
+  brandTagline: 'Nursery · Plant Store',
+  fullName: 'Green Heaven Botanicals',
   announceLeft: '🌱 Free shipping above ₹999',
-  announceRight: 'Every plant you buy helps green a village with Sahara Social Foundation',
+  announceRight: 'Every plant you buy helps green a village with Green Heaven Botanicals',
   freeShippingAbove: 999,
   shippingFee: 79,
   hero: {
@@ -27,7 +27,7 @@ export const defaultSiteConfig = {
     titleHighlight: 'Grow good',
     titleSuffix: 'everywhere.',
     description:
-      'Healthy, nursery-fresh plants and handcrafted planters, delivered with care. Every order helps Sahara Social Foundation plant trees and empower rural women nurseries.',
+      'Healthy, nursery-fresh plants and handcrafted planters, delivered with care. Every order helps Green Heaven Botanicals plant trees and empower rural women nurseries.',
     primaryCta: 'Shop plants',
     secondaryCta: 'Our mission',
     bannerImage: '/images/hero/hero-banner.jpg',
@@ -48,7 +48,7 @@ export const defaultSiteConfig = {
     { icon: '💚', title: 'Gives back', subtitle: 'Profits fund green projects' },
   ],
   mission: {
-    eyebrow: 'Sahara Social Foundation',
+    eyebrow: 'Green Heaven Botanicals',
     heading: 'Every plant plants a future.',
     description:
       'Working in the Sangli–Kolhapur region, our plant store supports tree plantations, school gardens and women-run nurseries, so every green corner you create at home creates livelihoods and shade somewhere else.',
@@ -61,10 +61,10 @@ export const defaultSiteConfig = {
     ],
   },
   about: {
-    eyebrow: 'Our foundation',
+    eyebrow: 'Our story',
     heading: 'Growing communities, one plant at a time.',
     description:
-      'Sahara Social Foundation is based in the Sangli–Kolhapur region of Maharashtra. Our plant store turns your love for greenery into real impact on the ground.',
+      'Green Heaven Botanicals is based in the Sangli–Kolhapur region of Maharashtra. Our plant store turns your love for greenery into real impact on the ground.',
     image: '/images/about/nursery.jpg',
     badgeText: 'Community Nursery Initiative',
     sectionHeading: 'Where your money goes',
@@ -79,7 +79,7 @@ export const defaultSiteConfig = {
   footer: {
     description:
       'Growing greener, healthier communities across Maharashtra, one plant at a time. Supporting tree plantation, women-led nurseries and school gardens.',
-    copyright: 'Sahara Social Foundation. Grown with care in Maharashtra.',
+    copyright: 'Green Heaven Botanicals. Grown with care in Maharashtra.',
   },
 }
 
@@ -90,11 +90,11 @@ export const defaultReviews = [
 ]
 
 const STORAGE_KEYS = {
-  products: 'sahara_admin_products_v1',
-  categories: 'sahara_admin_categories_v1',
-  config: 'sahara_admin_config_v1',
-  reviews: 'sahara_admin_reviews_v1',
-  orders: 'sahara_admin_orders_v1',
+  products: 'ghb_admin_products_v1',
+  categories: 'ghb_admin_categories_v1',
+  config: 'ghb_admin_config_v2',
+  reviews: 'ghb_admin_reviews_v1',
+  orders: 'ghb_admin_orders_v1',
 }
 
 const loadJSON = (key, fallback) => {

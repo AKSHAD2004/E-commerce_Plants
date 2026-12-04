@@ -17,7 +17,7 @@ export default function About() {
       </section>
       <section className="section container about-grid">
         <Reveal variant="left" className="about-art about-photo-card">
-          <img src={about.image} alt="Sahara Social Foundation Community Nursery" className="about-photo" />
+          <img src={about.image} alt="Green Heaven Botanicals Community Nursery" className="about-photo" />
           <div className="about-badge">
             <img src="/about-logo.png" alt="Mission Logo" onError={(e) => { e.target.src = '/logo.png' }} />
             <span>{about.badgeText}</span>

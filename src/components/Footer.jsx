@@ -19,7 +19,7 @@ export default function Footer() {
         </div>
         <div>
           <h5>Help</h5>
-          <Link to="/about">Our Foundation</Link>
+          <Link to="/about">About Us</Link>
           <Link to="/admin">Admin Panel</Link>
           <a href="#care">Plant care guide</a>
           <a href="#shipping">Shipping &amp; returns</a>
@@ -35,11 +35,11 @@ export default function Footer() {
               <button className="btn btn-light">Join</button>
             </form>
           )}
-          <p className="muted" id="contact">hello@saharasocialfoundation.org<br />Sangli · Kolhapur, Maharashtra</p>
+          <p className="muted" id="contact">hello@greenheavenbotanicals.com<br />Sangli · Kolhapur, Maharashtra</p>
         </div>
       </Reveal>
       <div className="container footer-bottom">
-        <span>© {new Date().getFullYear()} Sahara Social Foundation. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {siteConfig.fullName}. All rights reserved.</span>
         <span>Made with 💚 for a greener India</span>
       </div>
     </footer>

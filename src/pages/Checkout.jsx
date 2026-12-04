@@ -85,7 +85,7 @@ export default function Checkout() {
         phone: baseOrder.phone,
         address: baseOrder.address,
       },
-      storeName: siteConfig?.fullName || 'Sahara Social Foundation',
+      storeName: siteConfig?.fullName || 'Green Heaven Botanicals',
       onSuccess: (response) => {
         finalizeOrder(baseOrder, response)
       },

@@ -51,7 +51,7 @@ export default function Admin() {
   } = useSiteData()
 
   const [authed, setAuthed] = useState(() => sessionStorage.getItem('sahara_admin_auth') === '1')
-  const [loginEmail, setLoginEmail] = useState('admin@sahara.org')
+  const [loginEmail, setLoginEmail] = useState('admin@greenheaven.com')
   const [loginPass, setLoginPass] = useState('')
   const [loginErr, setLoginErr] = useState('')
 
@@ -76,12 +76,13 @@ export default function Admin() {
 
   const handleLogin = (e) => {
     e.preventDefault()
-    if (loginEmail.trim().toLowerCase() === 'admin@sahara.org' && loginPass === 'admin123') {
+    const email = loginEmail.trim().toLowerCase()
+    if ((email === 'admin@greenheaven.com' || email === 'admin@sahara.org') && loginPass === 'admin123') {
       sessionStorage.setItem('sahara_admin_auth', '1')
       setAuthed(true)
       setLoginErr('')
     } else {
-      setLoginErr('Invalid credentials. Use admin@sahara.org / admin123')
+      setLoginErr('Invalid credentials. Use admin@greenheaven.com / admin123')
     }
   }
 
@@ -120,12 +121,12 @@ export default function Admin() {
       <div className="fk-login-wrap">
         <div className="fk-login-card">
           <div className="fk-login-left">
-            <span className="fk-badge">Sahara Seller Hub</span>
+            <span className="fk-badge">Green Heaven Seller Hub</span>
             <h1>Admin Panel</h1>
             <p>Manage products, prices, banners, categories, orders, and storefront content — just like Flipkart Seller Hub.</p>
             <div className="fk-login-demo-box">
               <strong>Demo Credentials</strong>
-              <div>Email: <code>admin@sahara.org</code></div>
+              <div>Email: <code>admin@greenheaven.com</code></div>
               <div>Password: <code>admin123</code></div>
             </div>
           </div>
@@ -144,7 +145,7 @@ export default function Admin() {
             <button type="button" className="fk-btn fk-btn-amber block" onClick={handleDemoLogin}>
               ⚡ Instant Demo Admin Login
             </button>
-            <Link to="/" className="fk-back-link">← Back to Sahara Plant Store</Link>
+            <Link to="/" className="fk-back-link">← Back to Green Heaven Botanicals</Link>
           </form>
         </div>
       </div>
@@ -265,10 +266,10 @@ export default function Admin() {
       {/* Left Flipkart-style Seller Hub Sidebar */}
       <aside className="fk-sidebar">
         <div className="fk-side-brand">
-          <div className="fk-logo-dot">S</div>
+          <div className="fk-logo-dot">G</div>
           <div>
-            <strong>Sahara Hub</strong>
-            <small>Flipkart-style Admin</small>
+            <strong>Green Heaven</strong>
+            <small>Botanicals · Admin</small>
           </div>
         </div>
 

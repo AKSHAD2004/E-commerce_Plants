@@ -47,7 +47,7 @@ export default function Home() {
             <div className="hero-main-card">
               <img
                 src={hero.bannerImage}
-                alt="Sahara Plants Nursery Collection"
+                alt="Green Heaven Botanicals Nursery Collection"
                 className="hero-main-photo"
               />
               <div className="float-card">🌱 <b>Free shipping</b><small>on orders above ₹{siteConfig.freeShippingAbove}</small></div>

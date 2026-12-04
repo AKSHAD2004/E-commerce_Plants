@@ -66,7 +66,7 @@ export default function Product() {
             <button className="btn btn-ghost">Check</button>
           </form>
           {pinMsg && <p className="pin-msg">{pinMsg}</p>}
-          <div className="note">💚 A portion of this purchase funds tree plantation by Sahara Social Foundation.</div>
+          <div className="note">💚 A portion of this purchase funds tree plantation by Green Heaven Botanicals.</div>
         </div>
       </div>
       {related.length > 0 && (

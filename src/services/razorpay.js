@@ -19,7 +19,7 @@ export async function openRazorpayCheckout({
   amount,
   orderId,
   customer,
-  storeName = 'Sahara Social Foundation',
+  storeName = 'Green Heaven Botanicals',
   onSuccess,
   onFailure,
   onDismiss,
@@ -37,7 +37,7 @@ export async function openRazorpayCheckout({
     amount: amountPaise,
     currency: 'INR',
     name: storeName,
-    description: `Plant Store Order #${orderId}`,
+    description: `Green Heaven Botanicals Order #${orderId}`,
     image: '/logo.png',
     prefill: {
       name: customer?.name || '',

@@ -46,7 +46,7 @@ export default function Header() {
             {categories.map((c) => (
               <NavLink key={c.slug} to={`/shop?cat=${c.slug}`} onClick={() => setMenu(false)} className={() => ''}>{c.name}</NavLink>
             ))}
-            <NavLink to="/about" onClick={() => setMenu(false)}>Our Foundation</NavLink>
+            <NavLink to="/about" onClick={() => setMenu(false)}>About Us</NavLink>
           </div>
         </nav>
       </header>
