@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { StoreProvider, useStore } from './context/CartContext'
 import { SiteDataProvider } from './context/SiteDataContext'
@@ -6,6 +6,7 @@ import Header from './components/Header'
 import Footer from './components/Footer'
 import CartDrawer from './components/CartDrawer'
 import LeafCursor from './components/LeafCursor'
+import Preloader from './components/Preloader'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
 import Product from './pages/Product'
@@ -29,6 +30,7 @@ function Toast() {
 function AppShell() {
   const { pathname } = useLocation()
   const isAdmin = pathname.startsWith('/admin')
+  const isHome = pathname === '/'
 
   return (
     <>
@@ -47,17 +49,20 @@ function AppShell() {
       </main>
       {!isAdmin && <Footer />}
       {!isAdmin && <CartDrawer />}
-      <LeafCursor />
+      {isHome && <LeafCursor />}
       <Toast />
     </>
   )
 }
 
 export default function App() {
+  const [showLoader, setShowLoader] = useState(true)
+
   return (
     <SiteDataProvider>
       <StoreProvider>
         <HashRouter>
+          {showLoader && <Preloader onDone={() => setShowLoader(false)} />}
           <AppShell />
         </HashRouter>
       </StoreProvider>
