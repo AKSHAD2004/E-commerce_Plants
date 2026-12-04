@@ -900,3 +900,74 @@ img, svg { display: block; max-width: 100%; }
     transition: none !important;
   }
 }
+
+/* ================= ANIMATED LEAF CURSOR ================= */
+html.has-leaf-cursor,
+html.has-leaf-cursor * {
+  cursor: none !important;
+}
+.leaf-cursor {
+  position: fixed;
+  left: -3px;
+  top: -3px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+.leaf-cursor-img {
+  width: 30px;
+  height: auto;
+  display: block;
+  transform-origin: 4px 4px;
+  filter: drop-shadow(0 3px 6px rgba(29, 58, 36, 0.28));
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
+  animation: leafCursorBob 2.4s ease-in-out infinite;
+}
+.leaf-cursor.is-hover .leaf-cursor-img {
+  filter: drop-shadow(0 4px 10px rgba(88, 165, 92, 0.55));
+}
+.leaf-cursor-ring {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(88, 165, 92, 0.65);
+  opacity: 0;
+  transform: scale(0.4);
+  pointer-events: none;
+}
+.leaf-cursor-ring.is-ripple {
+  animation: leafRipple 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.leaf-trail-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+  overflow: hidden;
+}
+.leaf-trail-dot {
+  position: fixed;
+  width: 7px;
+  height: 7px;
+  border-radius: 50% 0 50% 50%;
+  background: radial-gradient(circle, #84cc6c, #2f6b3a);
+  pointer-events: none;
+  animation: leafTrailFade 0.65s ease-out forwards;
+}
+@keyframes leafCursorBob {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: 2px; }
+}
+@keyframes leafRipple {
+  0% { opacity: 0.9; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(2.1); }
+}
+@keyframes leafTrailFade {
+  0% { opacity: 0.75; transform: scale(1) translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: scale(0.2) translateY(10px) rotate(90deg); }
+}

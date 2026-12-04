@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ProductCard from '../components/ProductCard'
+import PlantAnimation from '../components/PlantAnimation'
 import Reveal from '../components/Reveal'
 import { useSiteData } from '../context/SiteDataContext'
 
@@ -43,24 +44,7 @@ export default function Home() {
               ))}
             </ul>
           </div>
-          <div className="hero-art hero-real-art">
-            <div className="hero-main-card">
-              <img
-                src={hero.bannerImage}
-                alt="Green Heaven Botanicals Nursery Collection"
-                className="hero-main-photo"
-              />
-              <div className="float-card">🌱 <b>Free shipping</b><small>on orders above ₹{siteConfig.freeShippingAbove}</small></div>
-            </div>
-            <div className="hero-thumb thumb-1">
-              <img src={hero.thumb1Image} alt={hero.thumb1Label} />
-              <span>{hero.thumb1Label}</span>
-            </div>
-            <div className="hero-thumb thumb-2">
-              <img src={hero.thumb2Image} alt={hero.thumb2Label} />
-              <span>{hero.thumb2Label}</span>
-            </div>
-          </div>
+          <PlantAnimation />
         </div>
       </section>
 

@@ -1,0 +1,477 @@
+.pa-wrap {
+  --pa-green-900: var(--green-900, #1d3a24);
+  --pa-green-800: var(--green-800, #25472c);
+  --pa-green-700: var(--green-700, #2f6b3a);
+  --pa-green-500: var(--green-500, #58a55c);
+  --pa-green-300: #93cf8d;
+  --pa-green-100: var(--green-100, #e3efdc);
+  --pa-blob-a: rgba(147, 207, 141, 0.34);
+  --pa-blob-b: rgba(227, 239, 220, 0.85);
+  --pa-ring: rgba(47, 107, 58, 0.35);
+  --pa-pot-light: #f3e5cf;
+  --pa-pot-mid: #e2caa7;
+  --pa-pot-dark: #c9ab81;
+  --pa-pot-band: #2f6b3a;
+  --pa-soil: #3d2c20;
+  --pa-shadow: rgba(29, 58, 36, 0.22);
+  --pa-petal: #f48fb1;
+  --pa-petal-deep: #e06b95;
+  --pa-flower-center: #ffd54f;
+  --pa-sparkle: #ffd149;
+  --pa-drop: #5bc0eb;
+  --pa-card-bg: rgba(255, 255, 255, 0.78);
+  --pa-card-border: rgba(255, 255, 255, 0.9);
+  --pa-card-text: #1d3a24;
+  --pa-card-sub: #546458;
+  --pa-card-shadow: 0 10px 26px rgba(29, 58, 36, 0.12);
+  --pa-hint: #5d6c61;
+
+  width: 100%;
+  max-width: 500px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pa-wrap {
+    --pa-blob-a: rgba(88, 165, 92, 0.22);
+    --pa-blob-b: rgba(37, 71, 44, 0.55);
+    --pa-ring: rgba(147, 207, 141, 0.38);
+    --pa-pot-light: #d7c3a6;
+    --pa-pot-mid: #bfa37e;
+    --pa-pot-dark: #9c7f5a;
+    --pa-pot-band: #58a55c;
+    --pa-soil: #261a12;
+    --pa-shadow: rgba(0, 0, 0, 0.42);
+    --pa-card-bg: rgba(24, 42, 29, 0.76);
+    --pa-card-border: rgba(147, 207, 141, 0.25);
+    --pa-card-text: #eaf4ea;
+    --pa-card-sub: #b4cab7;
+    --pa-card-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    --pa-hint: #a6baa9;
+  }
+}
+
+.pa-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 400 / 480;
+  max-width: 500px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible;
+}
+
+.pa-stage:focus-visible {
+  border-radius: 24px;
+  box-shadow: 0 0 0 3px rgba(88, 165, 92, 0.45);
+}
+
+/* Background morphing organic blob & dashed ring */
+.pa-bg-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pa-blob {
+  width: 74%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 35% 30%, var(--pa-blob-b), var(--pa-blob-a));
+  border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+  animation: paMorphBlob 12s ease-in-out infinite;
+}
+
+.pa-ring {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px dashed var(--pa-ring);
+  animation: paSpinSlow 40s linear infinite;
+}
+
+.pa-ring-dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--pa-green-500);
+  box-shadow: 0 0 0 4px rgba(88, 165, 92, 0.22);
+}
+
+/* Canvas pollen + water burst layer */
+.pa-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* SVG plant stage */
+.pa-plant-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pa-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Pot slide-up + shadow breathe */
+.pa-pot-group {
+  animation: paPotSlideUp 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.pa-pot-shadow {
+  transform-origin: 200px 440px;
+  animation: paShadowBreathe 5s ease-in-out infinite;
+}
+
+/* Whole plant idle sway from pot base + click wiggle */
+.pa-plant-sway {
+  transform-origin: 200px 350px;
+  animation: paPlantSway 6s ease-in-out 1.8s infinite;
+}
+
+.pa-plant-wiggle.is-watering {
+  transform-origin: 200px 350px;
+  animation: paWaterWiggle 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+/* Stems draw themselves upward using pathLength="1" */
+.pa-stem {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.pa-stem-main {
+  stroke: var(--pa-green-800);
+  stroke-width: 7;
+  animation: paDrawStem 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s forwards;
+}
+
+.pa-stem-left {
+  stroke: var(--pa-green-700);
+  stroke-width: 4.5;
+  animation: paDrawStem 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s forwards;
+}
+
+.pa-stem-right {
+  stroke: var(--pa-green-700);
+  stroke-width: 4.5;
+  animation: paDrawStem 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards;
+}
+
+/* Nested leaf wrappers: outer = unfurl, inner = independent sway */
+.pa-leaf-unfurl {
+  transform-box: view-box;
+  transform: scale(0) rotate(-25deg);
+  animation: paLeafUnfurl 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0.8s) forwards;
+}
+
+.pa-leaf-sway {
+  transform-box: view-box;
+  animation: paLeafSway var(--sd, 4.5s) ease-in-out var(--sdel, 2.2s) infinite alternate;
+}
+
+.pa-leaf-sway.rev {
+  animation-name: paLeafSwayRev;
+}
+
+/* Flower bloom at ~2.5s + slow petal rotation */
+.pa-flower-bloom {
+  transform-origin: 200px 96px;
+  transform: scale(0);
+  animation: paFlowerBloom 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) 2.45s forwards;
+}
+
+.pa-flower-spin {
+  transform-origin: 200px 96px;
+  animation: paSpinSlow 24s linear 3.2s infinite;
+}
+
+/* Idle falling water droplets */
+.pa-drop {
+  opacity: 0;
+  animation: paDropFall 3.6s ease-in var(--dd, 2.8s) infinite;
+}
+
+/* Twinkling 4-point yellow sparkles */
+.pa-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: paTwinkle var(--td, 2.8s) ease-in-out var(--tdel, 2s) infinite;
+}
+
+/* Butterfly figure-8 container + wing flap */
+.pa-butterfly-wrap {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 30px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.9s ease;
+}
+
+.pa-butterfly-wrap.is-visible {
+  opacity: 1;
+}
+
+.pa-wing-left {
+  transform-origin: 17px 15px;
+  animation: paWingFlap 0.24s ease-in-out infinite alternate;
+}
+
+.pa-wing-right {
+  transform-origin: 17px 15px;
+  animation: paWingFlap 0.24s ease-in-out infinite alternate-reverse;
+}
+
+/* Three glassmorphism care cards */
+.pa-cards-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pa-glass-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: var(--pa-card-bg);
+  border: 1px solid var(--pa-card-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: var(--pa-card-shadow);
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  animation:
+    paCardPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) var(--cd, 2.1s) forwards,
+    paCardFloat 4.8s ease-in-out calc(var(--cd, 2.1s) + 0.7s) infinite;
+}
+
+.pa-glass-card .pa-card-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--pa-green-100);
+  display: grid;
+  place-items: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.pa-glass-card b {
+  display: block;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  color: var(--pa-card-text);
+  white-space: nowrap;
+}
+
+.pa-glass-card small {
+  display: block;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: var(--pa-card-sub);
+  white-space: nowrap;
+}
+
+.pa-card-1 { left: 2%; top: 15%; --cd: 2.0s; }
+.pa-card-2 { right: 0%; top: 36%; --cd: 2.35s; }
+.pa-card-3 { left: 4%; bottom: 16%; --cd: 2.7s; }
+
+/* Hint text below plant */
+.pa-hint {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pa-hint);
+  letter-spacing: 0.02em;
+  opacity: 0;
+  animation: paCardPop 0.6s ease 2.9s forwards;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 560px) {
+  .pa-wrap {
+    max-width: 360px;
+  }
+  .pa-glass-card {
+    padding: 6px 9px;
+    border-radius: 11px;
+    gap: 6px;
+  }
+  .pa-glass-card .pa-card-ico {
+    width: 22px;
+    height: 22px;
+    font-size: 0.8rem;
+  }
+  .pa-glass-card b { font-size: 0.68rem; }
+  .pa-glass-card small { font-size: 0.6rem; }
+  .pa-card-1 { left: 0; top: 10%; }
+  .pa-card-2 { right: 0; top: 34%; }
+  .pa-card-3 { left: 0; bottom: 14%; }
+}
+
+/* Keyframes */
+@keyframes paMorphBlob {
+  0%, 100% { border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%; }
+  33% { border-radius: 42% 58% 47% 53% / 60% 42% 58% 40%; }
+  66% { border-radius: 64% 36% 42% 58% / 48% 64% 36% 52%; }
+}
+
+@keyframes paSpinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes paPotSlideUp {
+  0% { opacity: 0; transform: translateY(46px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes paShadowBreathe {
+  0%, 100% { transform: scaleX(1); opacity: 0.9; }
+  50% { transform: scaleX(0.92); opacity: 0.65; }
+}
+
+@keyframes paPlantSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes paWaterWiggle {
+  0% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-4.5deg) scale(1.03, 0.97); }
+  45% { transform: rotate(4deg) scale(0.98, 1.03); }
+  70% { transform: rotate(-2.5deg) scale(1.01, 0.99); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+@keyframes paDrawStem {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes paLeafUnfurl {
+  0% { transform: scale(0) rotate(-25deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes paLeafSway {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(7deg); }
+}
+
+@keyframes paLeafSwayRev {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(-7deg); }
+}
+
+@keyframes paFlowerBloom {
+  0% { transform: scale(0) rotate(-35deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes paDropFall {
+  0% { transform: translateY(0); opacity: 0; }
+  18% { opacity: 0.95; }
+  78% { opacity: 0.85; }
+  100% { transform: translateY(88px); opacity: 0; }
+}
+
+@keyframes paTwinkle {
+  0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  50% { opacity: 0.95; transform: scale(1.1) rotate(45deg); }
+}
+
+@keyframes paWingFlap {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0.32); }
+}
+
+@keyframes paCardPop {
+  from { opacity: 0; transform: translateY(14px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes paCardFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* Reduced motion: show fully grown plant with no animation or butterfly */
+@media (prefers-reduced-motion: reduce) {
+  .pa-blob,
+  .pa-ring,
+  .pa-pot-group,
+  .pa-pot-shadow,
+  .pa-plant-sway,
+  .pa-plant-wiggle.is-watering,
+  .pa-stem,
+  .pa-leaf-unfurl,
+  .pa-leaf-sway,
+  .pa-flower-bloom,
+  .pa-flower-spin,
+  .pa-drop,
+  .pa-sparkle,
+  .pa-glass-card,
+  .pa-hint {
+    animation: none !important;
+  }
+
+  .pa-stem {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .pa-leaf-unfurl,
+  .pa-flower-bloom {
+    transform: scale(1) rotate(0deg) !important;
+  }
+
+  .pa-glass-card,
+  .pa-hint {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pa-drop,
+  .pa-sparkle,
+  .pa-butterfly-wrap,
+  .pa-canvas {
+    display: none !important;
+  }
+}
