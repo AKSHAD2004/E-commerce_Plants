@@ -444,22 +444,22 @@ img, svg { display: block; max-width: 100%; }
   .summary { position: static; }
 }
 @media (max-width: 700px) {
-  .container { width: calc(100% - 28px); }
-  .menu-btn { display: grid; width: 34px; height: 34px; font-size: 1.15rem; flex-shrink: 0; }
-  .header-row { gap: 6px; flex-wrap: wrap; padding: 8px 0; }
-  .logo { gap: 8px; min-width: 0; flex: 1; }
+  .container { width: calc(100% - 24px); }
+  .menu-btn { display: grid; width: 32px; height: 32px; font-size: 1.15rem; flex-shrink: 0; }
+  .header-row { gap: 8px; flex-wrap: wrap; padding: 8px 0; align-items: center; }
+  .logo { gap: 8px; min-width: 0; flex: 1 1 0%; }
   .header-logo-img { width: 34px; height: 34px; flex-shrink: 0; }
-  .logo-text { font-size: 0.96rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .logo-text small { font-size: 0.52rem; letter-spacing: 0.12em; }
-  .header-actions { gap: 4px; margin-left: auto; flex-shrink: 0; }
-  .header-actions .icon-btn { width: 34px; height: 34px; font-size: 1.15rem; }
-  .admin-pill-btn { padding: 5px 9px; font-size: 0.72rem; }
-  .search { order: 5; flex-basis: 100%; max-width: none; }
-  .search input { padding: 8px 14px; font-size: 0.9rem; }
+  .logo-text { min-width: 0; flex: 1; font-size: 0.88rem; line-height: 1.12; white-space: normal; }
+  .logo-text small { font-size: 0.5rem; letter-spacing: 0.1em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-actions { gap: 2px; margin-left: auto; flex-shrink: 0; }
+  .header-actions .icon-btn { width: 34px; height: 34px; font-size: 1.1rem; }
+  .admin-pill-btn { padding: 5px 8px; font-size: 0.72rem; }
+  .search { order: 5; flex: 1 0 100%; max-width: none; }
+  .search input { padding: 8px 14px; font-size: 0.88rem; }
   .nav { display: none; }
   .nav.open { display: block; animation: navDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
-  .nav-row { flex-direction: column; gap: 4px; align-items: flex-start; }
-  .nav-row a { padding: 8px 0; }
+  .nav-row { flex-direction: column; gap: 2px; align-items: flex-start; overflow-x: visible; white-space: normal; padding: 8px 0 12px; }
+  .nav-row a { padding: 8px 0; width: 100%; border-bottom: 1px solid rgba(0, 0, 0, 0.04); }
   .hide-sm { display: none; }
   .hero-orb.orb-1 { width: 230px; height: 230px; top: -60px; right: -20px; opacity: 0.6; }
   .hero-orb.orb-2 { width: 200px; height: 200px; bottom: -40px; left: -30px; opacity: 0.55; }
@@ -504,6 +504,8 @@ img, svg { display: block; max-width: 100%; }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 440px) {
+  .logo-text { font-size: 0.82rem; }
+  .logo-text small { display: none; }
   .cat-grid { grid-template-columns: repeat(2, 1fr); }
   .grid, .shop .grid { grid-template-columns: 1fr 1fr; gap: 10px; }
   .hero h1 { font-size: 1.75rem; }
